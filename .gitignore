@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.swp
+
+# Environments
+.venv/
+venv/
+.env
+.env.*
+
+# Database and data
+/data/**
+!data/.keep
+*.db
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Mac/Win
+.DS_Store
+Thumbs.db

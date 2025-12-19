@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人知识库管理系统</title>
+  <link rel="manifest" href="/static/manifest.json">
+  <link rel="icon" href="/static/icons/icon-192.png">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">收藏盒</div>
+    <div class="search-area">
+      <input id="searchInput" type="search" placeholder="搜索标题、内容或标签 ( / 聚焦 )" aria-label="搜索" />
+      <button id="clearSearch" class="icon-btn" title="清空搜索">✕</button>
+    </div>
+    <div class="top-actions">
+      <button id="viewToggle" class="icon-btn" title="切换列表/网格">▦</button>
+      <button id="themeToggle" class="icon-btn" title="切换主题">🌓</button>
+      <button id="exportBtn" class="btn ghost" title="导出数据">导出</button>
+      <button id="addBtn" class="btn primary" title="添加新条目">＋ 添加</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <section>
+        <div class="section-title">类型</div>
+        <div class="chip-group" id="typeFilters">
+          <button class="chip" data-type="">全部</button>
+          <button class="chip" data-type="website">网站</button>
+          <button class="chip" data-type="note">笔记</button>
+        </div>
+      </section>
+      <section>
+        <div class="section-title">收藏</div>
+        <div class="chip-group" id="favoriteFilters">
+          <button class="chip" data-fav="">全部</button>
+          <button class="chip" data-fav="true">已收藏</button>
+          <button class="chip" data-fav="false">未收藏</button>
+        </div>
+      </section>
+      <section>
+        <div class="section-title">标签</div>
+        <div id="tagList" class="tag-list"></div>
+        <button id="addTagBtn" class="btn ghost small">＋ 新标签</button>
+      </section>
+    </aside>
+
+    <main>
+      <div class="toolbar" id="bulkBar" hidden>
+        <span id="selectedCount">0</span> 个已选
+        <div class="toolbar-actions">
+          <button id="bulkFavorite" class="icon-btn" title="收藏/取消收藏">★</button>
+          <button id="bulkTag" class="btn ghost small">批量加标签</button>
+          <button id="bulkDelete" class="btn danger small">批量删除</button>
+        </div>
+      </div>
+      <div id="itemsGrid" class="grid"></div>
+    </main>
+  </div>
+
+  <button id="fab" class="fab" title="添加">＋</button>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">新条目</h3>
+        <button class="icon-btn" id="closeModal">✕</button>
+      </div>
+      <form id="itemForm">
+        <label class="field">
+          <span>标题 *</span>
+          <input name="title" required maxlength="255" />
+        </label>
+        <label class="field">
+          <span>类型</span>
+          <select name="type">
+            <option value="website">网站</option>
+            <option value="note">笔记</option>
+          </select>
+        </label>
+        <label class="field" id="urlField">
+          <span>网址</span>
+          <input name="url" type="url" placeholder="https://" />
+        </label>
+        <label class="field" id="contentField">
+          <span>内容 / 笔记</span>
+          <textarea name="content" rows="4"></textarea>
+        </label>
+        <label class="field">
+          <span>标签 (逗号分隔或选择)</span>
+          <div class="tag-input">
+            <input name="tagInput" placeholder="输入后回车" />
+            <div id="tagOptions" class="tag-options"></div>
+          </div>
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" name="is_favorite" /> 收藏
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="cancelBtn" class="btn ghost">取消</button>
+          <button type="submit" class="btn primary" id="submitBtn">保存 (Ctrl+S)</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="snackbar" id="snackbar"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
